@@ -173,3 +173,259 @@
 .animate-fade-in-up {
   animation: fadeInUp 0.9s ease-out forwards;
 }
+
+/* ================================
+   Blog Article Content Styles
+   Applied to .article-content wrapper
+   Covers HTML output from Tiptap editor
+================================ */
+.article-content {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: #374151; /* slate-700 */
+  word-break: break-word;
+}
+
+/* -- Headings -- */
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #0f172a; /* slate-900 */
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-content h1 { font-size: 2rem; }
+.article-content h2 { font-size: 1.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid #e2e8f0; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content h4 { font-size: 1.1rem; }
+.article-content h5,
+.article-content h6 { font-size: 1rem; }
+
+/* -- Paragraphs -- */
+.article-content p {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: #374151;
+}
+
+/* -- Links -- */
+.article-content a {
+  color: #9333ea;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+.article-content a:hover { color: #7e22ce; }
+
+/* -- Strong / Em -- */
+.article-content strong,
+.article-content b { font-weight: 700; color: #111827; }
+.article-content em,
+.article-content i { font-style: italic; }
+.article-content u { text-decoration: underline; text-underline-offset: 2px; }
+.article-content s,
+.article-content del { text-decoration: line-through; opacity: 0.65; }
+
+/* -- Lists -- */
+.article-content ul,
+.article-content ol {
+  margin: 1rem 0;
+  padding-left: 1.6rem;
+}
+.article-content ul { list-style-type: disc; }
+.article-content ol { list-style-type: decimal; }
+.article-content li {
+  margin: 0.35rem 0;
+  line-height: 1.75;
+  color: #374151;
+}
+.article-content ul ul,
+.article-content ol ol,
+.article-content ul ol,
+.article-content ol ul {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+/* -- Blockquote -- */
+.article-content blockquote {
+  border-left: 4px solid #9333ea;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  margin: 1.5rem 0;
+  color: #64748b;
+  font-style: italic;
+  background: #faf5ff;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* -- Code (inline) -- */
+.article-content code {
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.875em;
+  background: #f3e8ff;
+  color: #9333ea;
+  padding: 0.15em 0.45em;
+  border-radius: 0.3rem;
+  border: 1px solid #e9d5ff;
+}
+
+/* -- Code block (pre) -- */
+.article-content pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  font-size: 0.875em;
+  line-height: 1.7;
+  border: 1px solid #1e293b;
+}
+.article-content pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+  font-size: inherit;
+}
+
+/* -- Horizontal rule -- */
+.article-content hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 2rem 0;
+}
+
+/* -- Mark / Highlight -- */
+.article-content mark {
+  background: #fef08a;
+  color: #1a1a1a;
+  padding: 0.1em 0.3em;
+  border-radius: 0.2rem;
+}
+
+/* -- Tables -- */
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95em;
+}
+.article-content th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #0f172a;
+  padding: 0.65rem 1rem;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+}
+.article-content td {
+  padding: 0.6rem 1rem;
+  border: 1px solid #e2e8f0;
+  color: #374151;
+}
+.article-content tr:nth-child(even) td { background: #f8fafc; }
+
+/* -- Images -- */
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 1.5rem auto;
+  display: block;
+}
+
+/* ---- DARK THEME overrides ---- */
+[data-theme="dark"] .article-content,
+.dark .article-content {
+  color: #cbd5e1; /* slate-300 */
+}
+
+[data-theme="dark"] .article-content h1,
+[data-theme="dark"] .article-content h2,
+[data-theme="dark"] .article-content h3,
+[data-theme="dark"] .article-content h4,
+[data-theme="dark"] .article-content h5,
+[data-theme="dark"] .article-content h6,
+.dark .article-content h1,
+.dark .article-content h2,
+.dark .article-content h3,
+.dark .article-content h4,
+.dark .article-content h5,
+.dark .article-content h6 {
+  color: #f1f5f9; /* slate-100 */
+}
+
+[data-theme="dark"] .article-content h2,
+.dark .article-content h2 {
+  border-bottom-color: #1e293b;
+}
+
+[data-theme="dark"] .article-content p,
+.dark .article-content p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .article-content a,
+.dark .article-content a { color: #c084fc; }
+[data-theme="dark"] .article-content a:hover,
+.dark .article-content a:hover { color: #d8b4fe; }
+
+[data-theme="dark"] .article-content strong,
+[data-theme="dark"] .article-content b,
+.dark .article-content strong,
+.dark .article-content b { color: #f1f5f9; }
+
+[data-theme="dark"] .article-content li,
+.dark .article-content li { color: #cbd5e1; }
+
+[data-theme="dark"] .article-content blockquote,
+.dark .article-content blockquote {
+  background: #1e1033;
+  color: #94a3b8;
+  border-left-color: #9333ea;
+}
+
+[data-theme="dark"] .article-content code,
+.dark .article-content code {
+  background: #1e1b4b;
+  color: #c084fc;
+  border-color: #312e81;
+}
+
+[data-theme="dark"] .article-content pre,
+.dark .article-content pre {
+  background: #020617;
+  border-color: #1e293b;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .article-content hr,
+.dark .article-content hr { border-top-color: #1e293b; }
+
+[data-theme="dark"] .article-content mark,
+.dark .article-content mark {
+  background: #713f12;
+  color: #fef9c3;
+}
+
+[data-theme="dark"] .article-content th,
+.dark .article-content th {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+[data-theme="dark"] .article-content td,
+.dark .article-content td {
+  color: #cbd5e1;
+  border-color: #334155;
+}
+[data-theme="dark"] .article-content tr:nth-child(even) td,
+.dark .article-content tr:nth-child(even) td { background: #0f172a; }
