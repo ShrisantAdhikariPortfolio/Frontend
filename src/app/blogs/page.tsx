@@ -101,9 +101,10 @@ export default function BlogsPage() {
 
         <div className="space-y-6">
           {displayBlogs.map((blog) => (
-            <article
+            <Link
               key={blog.id || blog.slug}
-              className="group bg-white/80 dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-8 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/5 transition-all duration-500"
+              href={`/blogs/${blog.slug}`}
+              className="block group bg-white/80 dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-8 hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/5 transition-all duration-500"
             >
               <div className="flex flex-wrap items-center gap-3 mb-3">
                 <span className="px-3 py-1 bg-purple-50 dark:bg-slate-800/80 text-purple-700 dark:text-purple-400 text-xs font-medium rounded-full border border-purple-200/60 dark:border-slate-700/50">
@@ -141,7 +142,7 @@ export default function BlogsPage() {
                   Read Article →
                 </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

@@ -140,6 +140,40 @@ export function useContact(fallback: ContactData) {
   return { data, loading };
 }
 
+export function useBlog(slug: string, fallback: BlogPost | null = null) {
+  const [data, setData] = useState<BlogPost | null>(fallback);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!slug) return;
+    let isMounted = true;
+    setLoading(true);
+    fetch(`/api/blogs/${slug}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (isMounted && json && json.success && json.data) {
+          setData(json.data);
+        } else if (isMounted && json && !json.success) {
+          setError('Blog post not found');
+        }
+      })
+      .catch((err) => {
+        console.warn('Could not fetch blog from API:', err);
+        if (isMounted) setError('Failed to load blog post');
+      })
+      .finally(() => {
+        if (isMounted) setLoading(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [slug]);
+
+  return { data, loading, error };
+}
+
 export function useBlogs(fallback: BlogPost[]) {
   const [data, setData] = useState<BlogPost[]>(fallback);
   const [loading, setLoading] = useState(true);
