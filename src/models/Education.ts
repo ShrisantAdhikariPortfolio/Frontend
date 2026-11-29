@@ -43,7 +43,6 @@ const PhilosophySchema = new Schema<IEducationPhilosophy>(
     author: { type: String, default: 'Shrisant Adhikari' },
     subheading: {
       type: String,
-      default: 'Pursuing excellence through continuous learning • January 2026',
     },
   },
   { timestamps: true }

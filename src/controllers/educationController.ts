@@ -4,7 +4,6 @@ import { readFallbackData, writeFallbackData } from '@/lib/fileFallback';
 import { EducationData, EducationEntry } from '@/types/portfolio';
 
 const defaultEducation: EducationData = {
-  subheading: 'Pursuing excellence through continuous learning • January 2026',
   items: [
     {
       id: 'bit',

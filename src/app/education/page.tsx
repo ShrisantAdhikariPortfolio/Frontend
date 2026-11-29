@@ -5,7 +5,6 @@ import { useEducation } from '@/hooks/usePortfolioData';
 import { EducationData } from '@/types/portfolio';
 
 const fallbackEducation: EducationData = {
-  subheading: 'Pursuing excellence through continuous learning • January 2026',
   items: [
     {
       id: 'bit',
