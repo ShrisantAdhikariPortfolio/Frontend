@@ -105,29 +105,12 @@ export default function BlogDetailPage() {
             isHtmlContent ? (
               /* Rich HTML content from Tiptap editor */
               <div
-                className="
-                  prose prose-slate dark:prose-invert prose-base md:prose-lg max-w-none
-                  prose-headings:font-bold prose-headings:tracking-tight
-                  prose-h1:text-3xl prose-h1:text-slate-900 dark:prose-h1:text-white prose-h1:mt-6 prose-h1:mb-3
-                  prose-h2:text-2xl prose-h2:text-slate-800 dark:prose-h2:text-slate-100 prose-h2:mt-5 prose-h2:mb-2
-                  prose-h3:text-xl prose-h3:text-slate-800 dark:prose-h3:text-slate-200 prose-h3:mt-4 prose-h3:mb-2
-                  prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:leading-[1.85] prose-p:my-3
-                  prose-a:text-purple-600 dark:prose-a:text-purple-400 prose-a:underline-offset-2
-                  prose-strong:text-slate-900 dark:prose-strong:text-white prose-strong:font-semibold
-                  prose-em:text-slate-700 dark:prose-em:text-slate-300
-                  prose-ul:my-4 prose-ul:list-disc prose-ul:pl-6
-                  prose-ol:my-4 prose-ol:list-decimal prose-ol:pl-6
-                  prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-li:my-1 prose-li:leading-relaxed
-                  prose-blockquote:border-l-4 prose-blockquote:border-purple-500/70 prose-blockquote:pl-5 prose-blockquote:italic prose-blockquote:text-slate-500 dark:prose-blockquote:text-slate-400 prose-blockquote:not-italic
-                  prose-code:text-purple-600 dark:prose-code:text-purple-400 prose-code:bg-purple-50 dark:prose-code:bg-slate-800/80 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:font-mono prose-code:before:content-none prose-code:after:content-none
-                  prose-pre:bg-slate-900 dark:prose-pre:bg-slate-950 prose-pre:border prose-pre:border-slate-700 prose-pre:rounded-xl prose-pre:overflow-x-auto
-                  prose-hr:border-slate-200 dark:prose-hr:border-slate-700 prose-hr:my-8
-                "
+                className="article-content"
                 dangerouslySetInnerHTML={{ __html: blog.content }}
               />
             ) : (
               /* Fallback: plain text content */
-              <div className="space-y-4 text-slate-700 dark:text-slate-300 leading-[1.85] text-base md:text-lg">
+              <div className="article-content">
                 {blog.content.split('\n').map((paragraph, idx) =>
                   paragraph.trim() ? (
                     <p key={idx}>{paragraph}</p>
