@@ -75,9 +75,6 @@ export default function Experience() {
             From internship to full-time roles — building real-world products,
             collaborating in teams, and delivering production-grade applications.
           </p>
-          <p className="mt-4 text-lg text-purple-600 dark:text-purple-400 font-medium">
-            Journey so far • January 2026
-          </p>
         </div>
 
         <div className="relative">
@@ -148,11 +145,6 @@ export default function Experience() {
             Each role has been a stepping stone — turning academic knowledge into
             production code, learning team dynamics, and shipping features that
             real users interact with.
-          </p>
-
-          <p className="mt-6 text-lg text-slate-500 dark:text-slate-400 italic">
-            &quot;The best way to predict the future is to create it.&quot; — through
-            code &amp; collaboration
           </p>
         </div>
       </div>

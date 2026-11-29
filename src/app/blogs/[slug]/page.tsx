@@ -19,11 +19,11 @@ export default function BlogDetailPage() {
             <div className="h-10 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-xl" />
             <div className="h-4 w-48 bg-slate-200 dark:bg-slate-800 rounded-full" />
             <div className="space-y-3 mt-10">
-              {[...Array(8)].map((_, i) => (
+              {[...Array(10)].map((_, i) => (
                 <div
                   key={i}
                   className="h-4 bg-slate-200 dark:bg-slate-800 rounded-full"
-                  style={{ width: `${80 + Math.random() * 20}%` }}
+                  style={{ width: `${70 + (i % 3) * 10}%` }}
                 />
               ))}
             </div>
@@ -57,6 +57,11 @@ export default function BlogDetailPage() {
     );
   }
 
+  // Detect if content is HTML (from rich editor) or plain text
+  const isHtmlContent = blog.content
+    ? /<[a-z][\s\S]*>/i.test(blog.content)
+    : false;
+
   return (
     <section className="py-16 md:py-24 relative overflow-hidden">
       <div className="max-w-3xl mx-auto px-6 relative z-10">
@@ -89,18 +94,6 @@ export default function BlogDetailPage() {
           <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed border-l-4 border-purple-500/60 pl-5">
             {blog.excerpt}
           </p>
-
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 mt-6">
-            {blog.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-2.5 py-0.5 text-xs text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 rounded-full"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
         </header>
 
         {/* Divider */}
@@ -109,24 +102,39 @@ export default function BlogDetailPage() {
         {/* Article content */}
         <article className="bg-white/80 dark:bg-slate-900/50 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-10">
           {blog.content ? (
-            <div className="prose prose-slate dark:prose-invert prose-lg max-w-none
-              prose-headings:font-bold prose-headings:text-slate-900 dark:prose-headings:text-white
-              prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:leading-relaxed
-              prose-a:text-purple-600 dark:prose-a:text-purple-400 prose-a:no-underline hover:prose-a:underline
-              prose-code:text-purple-600 dark:prose-code:text-purple-400 prose-code:bg-purple-50 dark:prose-code:bg-slate-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
-              prose-pre:bg-slate-900 dark:prose-pre:bg-slate-950 prose-pre:border prose-pre:border-slate-700
-              prose-blockquote:border-l-purple-500 prose-blockquote:text-slate-600 dark:prose-blockquote:text-slate-400
-              prose-strong:text-slate-900 dark:prose-strong:text-white
-              prose-li:text-slate-700 dark:prose-li:text-slate-300">
-              {/* Render content — supports plain text. For rich content, use a markdown renderer */}
-              {blog.content.split('\n').map((paragraph, idx) =>
-                paragraph.trim() ? (
-                  <p key={idx}>{paragraph}</p>
-                ) : (
-                  <br key={idx} />
-                )
-              )}
-            </div>
+            isHtmlContent ? (
+              /* Rich HTML content from Tiptap editor */
+              <div
+                className="
+                  prose prose-slate dark:prose-invert prose-base md:prose-lg max-w-none
+                  prose-headings:font-bold prose-headings:tracking-tight
+                  prose-h1:text-3xl prose-h1:text-slate-900 dark:prose-h1:text-white prose-h1:mt-6 prose-h1:mb-3
+                  prose-h2:text-2xl prose-h2:text-slate-800 dark:prose-h2:text-slate-100 prose-h2:mt-5 prose-h2:mb-2
+                  prose-h3:text-xl prose-h3:text-slate-800 dark:prose-h3:text-slate-200 prose-h3:mt-4 prose-h3:mb-2
+                  prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:leading-[1.85] prose-p:my-3
+                  prose-a:text-purple-600 dark:prose-a:text-purple-400 prose-a:underline-offset-2
+                  prose-strong:text-slate-900 dark:prose-strong:text-white prose-strong:font-semibold
+                  prose-em:text-slate-700 dark:prose-em:text-slate-300
+                  prose-ul:my-4 prose-ul:list-disc prose-ul:pl-6
+                  prose-ol:my-4 prose-ol:list-decimal prose-ol:pl-6
+                  prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-li:my-1 prose-li:leading-relaxed
+                  prose-blockquote:border-l-4 prose-blockquote:border-purple-500/70 prose-blockquote:pl-5 prose-blockquote:italic prose-blockquote:text-slate-500 dark:prose-blockquote:text-slate-400 prose-blockquote:not-italic
+                  prose-code:text-purple-600 dark:prose-code:text-purple-400 prose-code:bg-purple-50 dark:prose-code:bg-slate-800/80 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:font-mono prose-code:before:content-none prose-code:after:content-none
+                  prose-pre:bg-slate-900 dark:prose-pre:bg-slate-950 prose-pre:border prose-pre:border-slate-700 prose-pre:rounded-xl prose-pre:overflow-x-auto
+                  prose-hr:border-slate-200 dark:prose-hr:border-slate-700 prose-hr:my-8
+                "
+                dangerouslySetInnerHTML={{ __html: blog.content }}
+              />
+            ) : (
+              /* Fallback: plain text content */
+              <div className="space-y-4 text-slate-700 dark:text-slate-300 leading-[1.85] text-base md:text-lg">
+                {blog.content.split('\n').map((paragraph, idx) =>
+                  paragraph.trim() ? (
+                    <p key={idx}>{paragraph}</p>
+                  ) : null
+                )}
+              </div>
+            )
           ) : (
             <div className="text-center py-12">
               <div className="text-5xl mb-4">✍️</div>

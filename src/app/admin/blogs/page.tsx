@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import AdminNav from '@/components/admin/AdminNav';
 import { BlogPost } from '@/types/portfolio';
 import {
@@ -15,6 +16,19 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react';
+
+// Dynamically import editor to avoid SSR issues
+const RichTextEditor = dynamic(
+  () => import('@/components/admin/RichTextEditor'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900 min-h-[320px] flex items-center justify-center">
+        <span className="text-sm text-slate-400 animate-pulse">Loading editor...</span>
+      </div>
+    ),
+  }
+);
 
 export default function AdminBlogsPage() {
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
@@ -298,7 +312,7 @@ export default function AdminBlogsPage() {
       {/* Edit/Create Modal */}
       {editingBlog && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+          <div className="w-full max-w-4xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div className="p-6 border-b border-border flex items-center justify-between">
               <h3 className="font-bold text-lg text-slate-900 dark:text-white">
                 {isNew ? 'Write New Article' : 'Edit Article'}
@@ -394,16 +408,15 @@ export default function AdminBlogsPage() {
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-                  Full Article Content (Markdown or Text)
+                  Full Article Content
+                  <span className="ml-2 normal-case text-purple-500 dark:text-purple-400 font-normal">(Rich Editor — paste from MS Word / Google Docs)</span>
                 </label>
-                <textarea
-                  rows={6}
+                <RichTextEditor
                   value={editingBlog.content || ''}
-                  onChange={(e) =>
-                    setEditingBlog({ ...editingBlog, content: e.target.value })
+                  onChange={(html) =>
+                    setEditingBlog({ ...editingBlog, content: html })
                   }
-                  placeholder="Full article content goes here..."
-                  className="w-full bg-background border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 leading-relaxed"
+                  placeholder="Paste your article from MS Word or Google Docs, or type directly. All formatting will be preserved."
                 />
               </div>
 

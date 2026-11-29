@@ -126,18 +126,7 @@ export default function BlogsPage() {
                 {blog.excerpt}
               </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-200/60 dark:border-slate-800/60">
-                <div className="flex flex-wrap gap-2">
-                  {blog.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-0.5 text-xs text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 rounded-full"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
+              <div className="flex items-center justify-end pt-2 border-t border-slate-200/60 dark:border-slate-800/60">
                 <span className="text-sm font-medium text-purple-600 dark:text-purple-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                   Read Article →
                 </span>
